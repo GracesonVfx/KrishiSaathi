@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "277655074035",
+    "project_id": "krishimitra-22",
+    "storage_bucket": "krishimitra-22.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:277655074035:android:a610367b5730fed75f7386",
+        "android_client_info": {
+          "package_name": "com.example.krishisaathi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "277655074035-bovtcsgjf1jbjms9c6b7grsd11f3g749.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCOMRc5UrMiP0LGKfwb15dK32Tqow9zWPE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "277655074035-bovtcsgjf1jbjms9c6b7grsd11f3g749.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "277655074035-uiu0i6btff8us1b6v9f19rh5h0aen4m3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.krishisaathi"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
