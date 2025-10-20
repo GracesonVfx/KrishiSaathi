@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:krishisaathi/pages/authPage.dart';
+import 'package:krishisaathi/pages/login_or_register.dart';
 import 'firebase_options.dart';
 import 'package:krishisaathi/pages/homePage.dart';
 import 'package:krishisaathi/pages/signUp.dart';
@@ -37,7 +38,7 @@ class MyApp extends StatelessWidget {
       ),
       routes: {
         "/" : (context) => Authpage(),
-        MyRoutes.loginRoute: (context) => LoginPage(),
+        MyRoutes.loginRoute: (context) => LoginOrRegisterPage(),
         MyRoutes.homeRoute: (context) => Homepage(),
       },
     );
