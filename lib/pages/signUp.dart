@@ -8,7 +8,8 @@ import 'package:krishisaathi/components/squareTile.dart';
 import 'package:rive/rive.dart';
 
 class LoginPage extends StatefulWidget {
-  LoginPage({super.key});
+  final Function()? onTap;
+  const LoginPage({super.key, required this.onTap});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -16,7 +17,6 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   final usernameController = TextEditingController();
-
   final passwordController = TextEditingController();
 
   //sign in user method
@@ -73,7 +73,7 @@ class _LoginPageState extends State<LoginPage> {
       body: Center(
         child: Stack(
           children: [
-            RiveAnimation.asset("RiveAssets/shapes.riv"),
+            RiveAnimation.asset("assets/RiveAssets/shapes.riv"),
             Positioned.fill(
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),

@@ -6,14 +6,16 @@ import 'firebase_options.dart';
 import 'package:krishisaathi/pages/homePage.dart';
 import 'package:krishisaathi/pages/signUp.dart';
 import 'package:krishisaathi/utils/routes.dart';
+import 'package:rive/rive.dart';
 
 // void main() async{
 //   WidgetsFlutterBinding.ensureInitialized();
 //   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 //   runApp(MyApp());
 // }
-void main() async{
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // await RiveNative.init();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );

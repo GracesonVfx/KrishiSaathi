@@ -50,40 +50,41 @@ class Homepage extends StatelessWidget {
                   ),
 
                   // UI Ayega
-                  Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Container(
-                      height: 240,
-                      child: Row(
-                        children: [
-                          // Soil Test
-                          Expanded(
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: SizedBox(
+              // A reasonable height for two rows of square widgets + text
+              height: 500, // Adjusted height, fine-tune as needed
+              child: Column(
+                children: [
+                  // Row 1 of Square Feature Widgets
+                  Expanded(
+                    child: Row(
+                      children: [
+                        // Soil Test
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1, // Forces the widget to be square
                             child: GestureDetector(
                               onTap: () {
                                 debugPrint("Soil Test Clicked");
                                 // Navigator.push(context, MaterialPageRoute(builder: (context) => SoilTestPage()));
                               },
                               child: Container(
-                                margin: const EdgeInsets.all(6),
+                                margin: const EdgeInsets.all(6), // Consistent margin around each square
                                 decoration: BoxDecoration(
-                                  color: Colors.redAccent,
+                                  color: Colors.blueGrey[100], // Muted color
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: const [
-                                    Icon(Icons.science, color: Colors.white, size: 40),
-                                    SizedBox(height: 10),
-                                    Text("Soil Test",
-                                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                                  ],
-                                ),
+                                child: Icon(Icons.science, color: Colors.blueGrey[700], size: 40), // Darker icon for contrast
                               ),
                             ),
                           ),
-
-                          // Nearby Labs
-                          Expanded(
+                        ),
+                        // Nearby Labs
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1,
                             child: GestureDetector(
                               onTap: () {
                                 debugPrint("Nearby Labs Clicked");
@@ -92,24 +93,18 @@ class Homepage extends StatelessWidget {
                               child: Container(
                                 margin: const EdgeInsets.all(6),
                                 decoration: BoxDecoration(
-                                  color: Colors.blueAccent,
+                                  color: Colors.teal[100], // Muted color
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: const [
-                                    Icon(Icons.location_on, color: Colors.white, size: 40),
-                                    SizedBox(height: 10),
-                                    Text("Nearby Labs",
-                                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                                  ],
-                                ),
+                                child: Icon(Icons.location_on, color: Colors.teal[700], size: 40),
                               ),
                             ),
                           ),
-
-                          // Crop Advice
-                          Expanded(
+                        ),
+                        // Crop Advice
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1,
                             child: GestureDetector(
                               onTap: () {
                                 debugPrint("Crop Advice Clicked");
@@ -118,24 +113,18 @@ class Homepage extends StatelessWidget {
                               child: Container(
                                 margin: const EdgeInsets.all(6),
                                 decoration: BoxDecoration(
-                                  color: Colors.greenAccent,
+                                  color: Colors.brown[100], // Muted color
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: const [
-                                    Icon(Icons.agriculture, color: Colors.white, size: 40),
-                                    SizedBox(height: 10),
-                                    Text("Crop Advice",
-                                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                                  ],
-                                ),
+                                child: Icon(Icons.agriculture, color: Colors.brown[700], size: 40),
                               ),
                             ),
                           ),
-
-                          // Weather Report
-                          Expanded(
+                        ),
+                        // Weather Report
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1,
                             child: GestureDetector(
                               onTap: () {
                                 debugPrint("Weather Report Clicked");
@@ -144,25 +133,140 @@ class Homepage extends StatelessWidget {
                               child: Container(
                                 margin: const EdgeInsets.all(6),
                                 decoration: BoxDecoration(
-                                  color: Colors.yellowAccent,
+                                  color: Colors.grey[200], // Muted color
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: const [
-                                    Icon(Icons.cloud, color: Colors.white, size: 40),
-                                    SizedBox(height: 10),
-                                    Text("Weather",
-                                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                                  ],
-                                ),
+                                child: Icon(Icons.cloud, color: Colors.grey[700], size: 40),
                               ),
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
+                  // Text labels for Row 1
+                  // Removed explicit Padding and used SizedBox for minimal vertical space
+                  // const SizedBox(height: 2), // Reduced space between widgets and text
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: const [
+                        Expanded(child: Text("Soil Test", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+                        Expanded(child: Text("Nearby Labs", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+                        Expanded(child: Text("Crop Advice", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+                        Expanded(child: Text("Weather", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16), // This gap is between the first set of features+text and the second set
+
+                  // Row 2 of Square Feature Widgets
+                  Expanded(
+                    child: Row(
+                      children: [
+                        // Pest Control
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1,
+                            child: GestureDetector(
+                              onTap: () {
+                                debugPrint("Pest Control Clicked");
+                                // Navigator.push(context, MaterialPageRoute(builder: (context) => PestControlPage()));
+                              },
+                              child: Container(
+                                margin: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  color: Colors.grey[300], // Muted color
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(Icons.bug_report, color: Colors.grey[800], size: 40),
+                              ),
+                            ),
+                          ),
+                        ),
+                        // Market Prices
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1,
+                            child: GestureDetector(
+                              onTap: () {
+                                debugPrint("Market Prices Clicked");
+                                // Navigator.push(context, MaterialPageRoute(builder: (context) => MarketPricesPage()));
+                              },
+                              child: Container(
+                                margin: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  color: Colors.lightGreen[100], // Muted color
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(Icons.trending_up, color: Colors.lightGreen[700], size: 40),
+                              ),
+                            ),
+                          ),
+                        ),
+                        // Fertilizer Calculator
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1,
+                            child: GestureDetector(
+                              onTap: () {
+                                debugPrint("Fertilizer Calculator Clicked");
+                                // Navigator.push(context, MaterialPageRoute(builder: (context) => FertilizerCalculatorPage()));
+                              },
+                              child: Container(
+                                margin: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  color: Colors.blue[100], // Muted color
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(Icons.calculate, color: Colors.blue[700], size: 40),
+                              ),
+                            ),
+                          ),
+                        ),
+                        // Expert Chat
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1,
+                            child: GestureDetector(
+                              onTap: () {
+                                debugPrint("Expert Chat Clicked");
+                                // Navigator.push(context, MaterialPageRoute(builder: (context) => ExpertChatPage()));
+                              },
+                              child: Container(
+                                margin: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  color: Colors.purple[100], // Muted color
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(Icons.chat, color: Colors.purple[700], size: 40),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Text labels for Row 2
+                  // Removed explicit Padding and used SizedBox for minimal vertical space
+                  const SizedBox(height: 4), // Reduced space between widgets and text
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: const [
+                        Expanded(child: Text("Pest Control", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+                        Expanded(child: Text("Market Prices", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+                        Expanded(child: Text("Fertilizer Calc", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+                        Expanded(child: Text("Expert Chat", textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
 
 
                   Padding(
