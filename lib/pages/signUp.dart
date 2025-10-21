@@ -167,11 +167,14 @@ class _LoginPageState extends State<LoginPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text("Not a Member? "),
-                      Text(
-                        " Register Now!",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.blue.shade800,
+                      GestureDetector(
+                        onTap: widget.onTap,
+                        child: Text(
+                          " Register Now!",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blue.shade800,
+                          ),
                         ),
                       ),
                     ],

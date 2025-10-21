@@ -18,6 +18,7 @@ class RegisterPage extends StatefulWidget {
 class _RegisterPageState extends State<RegisterPage> {
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
+  final confirmController = TextEditingController();
 
   //sign up user method
   void signUserUp() async {
@@ -30,10 +31,15 @@ class _RegisterPageState extends State<RegisterPage> {
 
     //try creating the user
     try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
-        email: usernameController.text.trim(),
-        password: passwordController.text.trim(),
-      );
+      if(passwordController.text == confirmController.text){
+        await FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email: usernameController.text.trim(),
+          password: passwordController.text.trim(),
+        );
+      }
+      else{
+        showError("Passwords don't match");
+      }
 
       // close the loading dialog
       Navigator.pop(context);
@@ -85,14 +91,14 @@ class _RegisterPageState extends State<RegisterPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(height: 50),
+                  SizedBox(height: 40),
                   //logo
-                  Icon(Icons.lock, size: 100),
+                  Icon(Icons.lock, size: 60),
 
                   //we missed you
-                  SizedBox(height: 20),
+                  SizedBox(height: 12),
                   Text(
-                    "Hey, User Welcome Back!!",
+                    "Let\'s create an account for you!!",
                     style: TextStyle(color: Colors.grey[700], fontSize: 20),
                   ),
 
@@ -119,7 +125,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   Mytextfield(
                     labelText: "Password",
                     hintText: "Confirm Password",
-                    controller: passwordController,
+                    controller: confirmController,
                     obscure: true,
                   ),
 
@@ -177,11 +183,14 @@ class _RegisterPageState extends State<RegisterPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text("Already have an account? "),
-                      Text(
-                        " Login Now!",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.blue.shade800,
+                      GestureDetector(
+                        onTap: widget.onTap,
+                        child: Text(
+                          " Login Now!",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blue.shade800,
+                          ),
                         ),
                       ),
                     ],
