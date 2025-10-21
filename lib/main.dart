@@ -5,8 +5,8 @@ import 'package:krishisaathi/pages/authPage.dart';
 import 'package:krishisaathi/pages/login_or_register.dart';
 import 'firebase_options.dart';
 import 'package:krishisaathi/pages/homePage.dart';
-// import 'package:krishisaathi/pages/signUp.dart';
 import 'package:krishisaathi/utils/routes.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart'; // Import dotenv
 // import 'package:rive/rive.dart';
 
 // void main() async{
@@ -16,6 +16,8 @@ import 'package:krishisaathi/utils/routes.dart';
 // }
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
+
   // await RiveNative.init();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
