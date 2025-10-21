@@ -2,7 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:krishisaathi/pages/homePage.dart';
 import 'package:krishisaathi/pages/login_or_register.dart';
-import 'package:krishisaathi/pages/signUp.dart';
 
 class Authpage extends StatelessWidget {
   const Authpage({super.key});

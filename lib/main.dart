@@ -5,9 +5,9 @@ import 'package:krishisaathi/pages/authPage.dart';
 import 'package:krishisaathi/pages/login_or_register.dart';
 import 'firebase_options.dart';
 import 'package:krishisaathi/pages/homePage.dart';
-import 'package:krishisaathi/pages/signUp.dart';
+// import 'package:krishisaathi/pages/signUp.dart';
 import 'package:krishisaathi/utils/routes.dart';
-import 'package:rive/rive.dart';
+// import 'package:rive/rive.dart';
 
 // void main() async{
 //   WidgetsFlutterBinding.ensureInitialized();
