@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+// import 'package:google_fonts/google_fonts.dart';
 import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
 
 class Homepage extends StatelessWidget {
@@ -14,8 +14,6 @@ class Homepage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    int types = 10;
-    String name = "Graceson";
 
     return Scaffold(
       appBar: AppBar(title: Text("Krishi"), backgroundColor: Colors.deepPurple),
